@@ -20,7 +20,7 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/programs">Explore programs <ArrowUpRight size={17} /></Button>
-            <Button href="/join" variant="outline">Join the community</Button>
+            <Button href="/#join" variant="outline">Join the community</Button>
           </div>
           <div className="mt-10 flex items-center gap-3 text-xs font-bold uppercase tracking-[.15em] text-ink/45">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-yellow text-ink"><ArrowDown size={15} /></span>
