@@ -1,4 +1,4 @@
-
+/* eslint-disable react/no-unescaped-entities */
 import { projectTracks } from "@/data/partnerships";
 
 export default function LiveProjects() {

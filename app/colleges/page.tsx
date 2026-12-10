@@ -1,4 +1,4 @@
-
+/* eslint-disable react/no-unescaped-entities */
 import CollegeBenefits from "@/components/partnerships/CollegeBenefits";
 
 export const metadata = {
