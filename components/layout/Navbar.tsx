@@ -29,7 +29,7 @@ export function Navbar() {
   const active = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/8 bg-cream/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-ink/8 bg-[var(--header-bg)] backdrop-blur-xl">
       <nav aria-label="Main navigation" className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2" aria-label="InteractUp home">
           <span className="grid h-10 w-10 place-items-center rounded-2xl bg-blue text-white shadow-[0_4px_0_#203ac0] transition group-hover:-rotate-6"><Zap fill="currentColor" size={21} /></span>
