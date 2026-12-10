@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Handshake, Lightbulb, Users } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 
@@ -19,7 +20,7 @@ export function AudienceSelector() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {audiences.map(({ title, text, href, tone, icon: Icon, mark }) => (
-            <a key={title} href={href} className="group block rounded-[1.8rem] outline-none focus-visible:ring-4 focus-visible:ring-blue/30">
+            <Link key={title} href={href} className="group block rounded-[1.8rem] outline-none focus-visible:ring-4 focus-visible:ring-blue/30">
               <Card tone={tone} hoverable className="flex h-full min-h-[255px] flex-col border-transparent">
                 <div className="flex items-start justify-between">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/70 text-ink"><Icon size={27} strokeWidth={2.2} /></span>
@@ -31,7 +32,7 @@ export function AudienceSelector() {
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold">Explore <ArrowUpRight size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </div>
               </Card>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
