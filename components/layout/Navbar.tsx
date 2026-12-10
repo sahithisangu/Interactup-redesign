@@ -67,7 +67,7 @@ export function Navbar() {
         <div className="grid grid-cols-2 gap-2">
           {audiences.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-xl bg-yellow/50 px-4 py-3 text-sm font-bold text-ink">{item.label}</Link>)}
         </div>
-        <Button href="/join" className="mt-auto w-full" onClick={() => setOpen(false)}>Join the community <ArrowUpRight size={17} /></Button>
+        <Button href="/#join" className="mt-auto w-full" onClick={() => setOpen(false)}>Join the community <ArrowUpRight size={17} /></Button>
       </Drawer>
     </header>
   );
