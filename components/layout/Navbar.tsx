@@ -44,7 +44,7 @@ export function Navbar() {
           ))}
           <div className="mx-2 h-6 w-px bg-ink/10" />
           <ThemeToggle />
-          <Button href="/join" className="ml-2 !min-h-10 !px-5 !py-2">Join <ArrowUpRight size={16} /></Button>
+          <Button href="/#join" className="ml-2 !min-h-10 !px-5 !py-2">Join <ArrowUpRight size={16} /></Button>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
