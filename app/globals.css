@@ -8,7 +8,7 @@
   --color-teal: #21B9A6;
   --color-yellow: #FFD44F;
   --color-pink: #F47AA7;
-  --color-ink: #24243A;
+  --color-ink: var(--ink);
   --color-surface: #FFFFFF;
   --font-display: var(--font-space-grotesk), "Arial Black", sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
