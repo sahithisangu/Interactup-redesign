@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight, AudioLines, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
