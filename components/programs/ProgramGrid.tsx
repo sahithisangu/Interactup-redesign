@@ -48,7 +48,7 @@ export default function ProgramGrid() {
           Find your people.
         </h1>
 
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-black/65">
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-[color:var(--muted)]">
           Explore communities, learning experiences and opportunities
           across the InteractUp ecosystem.
         </p>
@@ -62,7 +62,7 @@ export default function ProgramGrid() {
       />
 
       <div className="mt-8 flex items-center justify-between">
-        <p className="text-sm text-black/60">
+        <p className="text-sm text-[color:var(--muted)]">
           Showing {filteredPrograms.length} of {programs.length} initiatives
         </p>
 
@@ -91,7 +91,7 @@ export default function ProgramGrid() {
                 <span className="text-xs font-bold uppercase tracking-wide text-blue-700">
                   {program.category}
                 </span>
-                <span className="text-sm text-black/35">
+                <span className="text-sm text-[color:var(--muted)]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -100,7 +100,7 @@ export default function ProgramGrid() {
                 {program.name}
               </h2>
 
-              <p className="mt-4 flex-1 text-sm leading-7 text-black/65">
+              <p className="mt-4 flex-1 text-sm leading-7 text-[color:var(--muted)]">
                 {program.description}
               </p>
 
@@ -108,7 +108,7 @@ export default function ProgramGrid() {
                 {program.audience.slice(0, 2).map((audience) => (
                   <span
                     key={audience}
-                    className="rounded-full bg-[#f2f0e9] px-3 py-1 text-xs"
+                    className="rounded-full bg-[#f2f0e9] px-3 py-1 text-xs text-[#24243A] dark:bg-[#38384F] dark:text-[#F8F5FF]"
                   >
                     {audience}
                   </span>

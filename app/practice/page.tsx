@@ -12,7 +12,7 @@ export const metadata = {
 export default function PracticePage() {
   return (
     <main>
-      <section className="bg-[#f5f1e7] px-5 py-12 text-center sm:py-16">
+      <section className="bg-[color:var(--page-bg)] px-5 py-12 text-center text-[color:var(--ink)] sm:py-16">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
           Discover your direction
         </p>
@@ -21,7 +21,7 @@ export default function PracticePage() {
           Practice your voice.
         </h1>
 
-        <p className="mx-auto mt-4 max-w-2xl leading-7 text-black/65">
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-[color:var(--muted)]">
           Explore your interests, practise expressing yourself
           and track your demo progress.
         </p>

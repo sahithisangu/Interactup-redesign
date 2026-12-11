@@ -7,6 +7,7 @@ import { PracticeTeaser } from "@/components/home/PracticeTeaser";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import OfficialHomeSections from "@/components/features/OfficialHomeSections";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <FeaturedPrograms />
       <ImpactStrip />
       <PracticeTeaser />
+      <OfficialHomeSections />
 
       <section className="section-wrap">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[.85fr_1.15fr]">
@@ -40,7 +42,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="join" className="px-4 pb-20 sm:px-6 lg:px-8">
+      <section className="px-4 pb-20 sm:px-6 lg:px-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-yellow px-6 py-14 text-center text-ink sm:px-12 md:py-20">
           <div className="pointer-events-none absolute -left-10 -top-12 h-40 w-40 rounded-full border-[24px] border-white/25" />
           <div className="pointer-events-none absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-pink/50" />
