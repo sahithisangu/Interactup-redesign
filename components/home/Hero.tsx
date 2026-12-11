@@ -4,18 +4,21 @@ import { Badge } from "@/components/ui/Badge";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-cream">
       <div className="pointer-events-none absolute -right-20 top-16 h-64 w-64 rounded-full bg-pink/25 blur-3xl" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-teal/20 blur-3xl" />
-      <div className="mx-auto grid min-h-[650px] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
+      <div className="mx-auto grid grid-cols-[minmax(0,1fr)] w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
         <div className="relative z-10">
           <Badge tone="purple"><Sparkles size={12} className="mr-1 inline" /> A space to find your people</Badge>
-          <h1 className="mt-7 max-w-3xl font-display text-[clamp(3.25rem,8vw,6.6rem)] font-extrabold uppercase leading-[.91] tracking-[-.075em] text-ink">
+          <h1
+          id="hero-heading"
+          className="mt-7 max-w-3xl font-display text-[clamp(1.5rem,7.5vw,6.6rem)] sm:text-[clamp(2.2rem,10vw,6.6rem)] font-extrabold uppercase leading-[.91] tracking-[-.065em] text-ink"
+          >
             Your voice.<br />
             <span className="text-blue">Your power.</span><br />
-            <span className="relative inline-block">Your community<span className="absolute -right-5 -top-5 rotate-12 text-pink"><Zap size={28} fill="currentColor" /></span></span><span className="text-pink">.</span>
+            <span className="relative">Your community<span className="absolute -right-5 -top-5 rotate-12 text-pink"><Zap size={28} fill="currentColor" /></span></span><span className="text-pink">.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-8 text-ink/65 sm:text-lg">
+          <p className="mt-7 max-w-xl text-sm leading-7 text-ink/65 sm:text-lg sm:leading-8">
             Find your voice, discover opportunities and connect with a community built around ideas, expression and action.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -42,7 +45,10 @@ export function Hero() {
                 <span className="text-xs font-extrabold uppercase tracking-[.18em]">Make some noise</span>
                 <span className="rounded-full bg-white px-3 py-1 text-[10px] font-extrabold uppercase text-blue">Speak up</span>
               </div>
-              <div className="my-9 flex h-36 items-center justify-center gap-1.5" aria-label="Decorative sound wave">
+              <div
+              className="my-9 flex h-36 items-center justify-center gap-1.5"
+              aria-hidden="true"
+              >
                 {Array.from({ length: 27 }, (_, i) => (
                   <span key={i} className="w-1.5 rounded-full bg-blue" style={{ height: `${18 + Math.abs(Math.sin(i * .72)) * (i % 4 === 0 ? 94 : 66)}px` }} />
                 ))}

@@ -33,7 +33,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-[1fr_auto]">
             <div>
               <h2 className="mb-4 text-xs font-extrabold uppercase tracking-[0.18em] text-yellow">Explore</h2>
-              <ul className="grid gap-3 text-sm text-white/70">
+              <ul aria-label="Explore pages" className="grid gap-3 text-sm text-white/70">
                 {footerLinks.map((link) => <li key={link.href}><Link href={link.href} className="transition hover:text-yellow">{link.label}</Link></li>)}
               </ul>
             </div>

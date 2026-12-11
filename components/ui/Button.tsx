@@ -38,7 +38,13 @@ export function Button(props: ButtonProps) {
 
   const buttonProps = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button className={classes} disabled={loading || buttonProps.disabled} {...buttonProps}>
+    <button
+    type={buttonProps.type ?? "button"}
+    className={classes}
+    disabled={loading || buttonProps.disabled}
+    aria-busy={loading || undefined}
+    {...buttonProps}
+    >
       {loading && <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />}
       {children}
     </button>

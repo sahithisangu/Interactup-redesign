@@ -4,11 +4,11 @@ import { Badge } from "@/components/ui/Badge";
 
 export function PracticeTeaser() {
   return (
-    <section className="section-wrap">
+    <section aria-labelledby="practice-heading" className="section-wrap">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#24243A] text-white md:grid-cols-[1fr_.9fr]">
         <div className="p-7 sm:p-10 lg:p-14">
           <Badge tone="yellow">Find your voice</Badge>
-          <h2 className="mt-6 font-display text-4xl font-extrabold uppercase leading-[.98] tracking-tight sm:text-5xl">Say it loud.<br /><span className="text-pink">Say it proud.</span></h2>
+          <h2 id="practice-heading" className="mt-6 font-display text-4xl font-extrabold uppercase leading-[.98] tracking-tight sm:text-5xl">Say it loud.<br /><span className="text-pink">Say it proud.</span></h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-white/65">Step into Speak Booth, a space to practise expressing your ideas and build confidence one conversation at a time.</p>
           <Button href="/practice" variant="secondary" className="mt-8">Explore Speak Booth <ArrowUpRight size={17} /></Button>
         </div>

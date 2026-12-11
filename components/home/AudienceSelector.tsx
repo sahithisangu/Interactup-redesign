@@ -11,11 +11,11 @@ const audiences = [
 
 export function AudienceSelector() {
   return (
-    <section className="section-wrap">
+    <section aria-labelledby="audience-heading" className="section-wrap">
       <div className="mx-auto max-w-7xl">
         <div className="section-heading">
           <p className="eyebrow">There's a place for you</p>
-          <h2 className="display-heading">What's your <span className="text-blue">next move?</span></h2>
+          <h2 id="audience-heading" className="display-heading">What's your <span className="text-blue">next move?</span></h2>
           <p className="section-copy">Choose your path and find the part of the community that speaks to you.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

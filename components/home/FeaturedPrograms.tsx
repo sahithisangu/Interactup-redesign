@@ -19,12 +19,12 @@ export interface FeaturedProgramsProps {
 
 export function FeaturedPrograms({ programs = [] }: FeaturedProgramsProps) {
   return (
-    <section className="section-wrap bg-[#F0ECFF] dark:bg-[#211d38]">
+    <section aria-labelledby="featured-programs-heading" className="section-wrap bg-[#F0ECFF] dark:bg-[#211d38]">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="section-heading !mb-0">
             <p className="eyebrow text-purple">Explore the possibilities</p>
-            <h2 className="display-heading">Find your <span className="text-purple">thing.</span></h2>
+            <h2 id="featured-programs-heading" className="display-heading">Find your <span className="text-purple">thing.</span></h2>
             <p className="section-copy">A snapshot of programmes and initiatives. Details appear here when verified source information is available.</p>
           </div>
           <Button href="/programs" variant="outline" className="self-start md:mb-2">All programs <ArrowUpRight size={16} /></Button>

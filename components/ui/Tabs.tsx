@@ -15,18 +15,29 @@ export interface TabsProps {
 }
 
 export function Tabs({ items, defaultTab, label = "Content tabs" }: TabsProps) {
-  const [active, setActive] = useState(defaultTab ?? items[0]?.id ?? "");
+  const [active, setActive] = useState(
+  items.some((item) => item.id === defaultTab)
+    ? defaultTab!
+    : items[0]?.id ?? ""
+);
   const baseId = useId();
   const selectedIndex = Math.max(0, items.findIndex((item) => item.id === active));
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 :
-      (selectedIndex + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
-    setActive(items[next]?.id ?? "");
-    document.getElementById(`${baseId}-tab-${items[next]?.id}`)?.focus();
-  }
+  if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+
+  event.preventDefault();
+
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? items.length - 1
+        : (selectedIndex + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+
+  setActive(items[next].id);
+  document.getElementById(`${baseId}-tab-${items[next].id}`)?.focus();
+}
 
   if (!items.length) return null;
 

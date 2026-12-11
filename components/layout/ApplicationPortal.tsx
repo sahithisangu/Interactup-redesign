@@ -41,11 +41,16 @@ export function ApplicationPortal({
               </div>
               <h3 className="text-lg font-extrabold">{entry.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink/65">{entry.description}</p>
-              <a href={entry.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue">
-                View application <ArrowUpRight size={16} />
-              </a>
-            </article>
-          ))}
+              <a
+              href={entry.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View application for ${entry.title} (opens in a new tab)`}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue"
+            >
+              View application <ArrowUpRight size={16} />
+            </a>
+            </article>))}
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-white/40 p-6 text-sm text-white/80">
@@ -53,7 +58,9 @@ export function ApplicationPortal({
         </div>
       )}
       <div className="mt-6">
-        <Button href="/programs" variant="secondary">Explore programs</Button>
+        <Button href="/programs" variant="secondary">
+        Explore programs
+        </Button>
       </div>
     </section>
   );

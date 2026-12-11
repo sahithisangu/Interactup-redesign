@@ -73,7 +73,21 @@ export function Navbar() {
         </div>
         <p className="mb-3 mt-8 text-xs font-extrabold uppercase tracking-[0.16em] text-ink/45">Explore by audience</p>
         <div className="grid grid-cols-2 gap-2">
-          {audiences.map((item) => <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-xl bg-yellow/50 px-4 py-3 text-sm font-bold text-ink transition hover:bg-yellow">{item.label}</Link>)}
+          {audiences.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={closeMenu}
+              aria-current={active(item.href) ? "page" : undefined}
+              className={`rounded-xl px-4 py-3 text-sm font-bold transition ${
+                active(item.href)
+        ? "bg-yellow text-ink"
+        : "bg-yellow/50 text-ink hover:bg-yellow"
+    }`}
+  >
+    {item.label}
+  </Link>
+))}
         </div>
         <Button href="/#join" className="mt-auto w-full" onClick={closeMenu}>Join the community <ArrowUpRight size={17} /></Button>
       </Drawer>

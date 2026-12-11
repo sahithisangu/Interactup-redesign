@@ -12,12 +12,12 @@ const icons = [Users, Network, Mic2, Waypoints];
 export function ImpactStrip({ metrics = [] }: { metrics?: ImpactMetric[] }) {
   const labels = ["Community members", "Campus reach", "Speaking showcases", "Live project impact"];
   return (
-    <section className="bg-blue px-4 py-16 text-white sm:px-6 md:py-20 lg:px-8">
+    <section aria-labelledby="impact-heading" className="bg-blue px-4 py-16 text-white sm:px-6 md:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[.2em] text-yellow">More than a network</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[.98] tracking-tight sm:text-5xl">Good things<br />happen when<br /><span className="text-yellow">we connect.</span></h2>
+            <h2 id="impact-heading" className="mt-4 font-display text-4xl font-extrabold uppercase leading-[.98] tracking-tight sm:text-5xl">Good things<br />happen when<br /><span className="text-yellow">we connect.</span></h2>
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/75">A community's impact should be measured with real stories and verified numbers.</p>
           </div>
           <div className="grid grid-cols-2 gap-3">

@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 
 export default function HomePage() {
   return (
-    <main id="main-content">
+    <div>
       <Hero />
       <AudienceSelector />
       <FeaturedPrograms />
@@ -55,6 +55,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
