@@ -25,7 +25,7 @@ export function ApplicationPortal() {
             <Card
               key={application.id}
               hoverable
-              className="flex min-h-[250px] flex-col"
+              className="flex min-h-[270px] flex-col"
               tone={
                 index % 4 === 0
                   ? "blue"
@@ -40,6 +40,7 @@ export function ApplicationPortal() {
                 <Badge tone={application.destination ? "teal" : "neutral"}>
                   {application.status}
                 </Badge>
+
                 <span className="font-display text-sm font-bold opacity-45">
                   {String(application.id).padStart(2, "0")}
                 </span>
@@ -58,9 +59,10 @@ export function ApplicationPortal() {
                   href={application.destination}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-blue hover:underline"
+                  className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-blue shadow-md transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
                 >
-                  Open destination <ArrowUpRight size={16} />
+                  Open destination
+                  <ArrowUpRight size={17} />
                 </a>
               ) : (
                 <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold opacity-55">
@@ -79,14 +81,17 @@ export function ApplicationPortal() {
                 <Sparkles size={12} className="mr-1 inline" />
                 Start exploring
               </Badge>
+
               <h2 className="mt-4 font-display text-2xl font-extrabold sm:text-3xl">
                 Not sure where to begin?
               </h2>
+
               <p className="mt-2 max-w-xl text-sm leading-7 text-white/75">
                 Explore the initiatives and discover which community
                 aligns with your interests.
               </p>
             </div>
+
             <Button href="/programs" variant="secondary">
               Explore initiatives
             </Button>

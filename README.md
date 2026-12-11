@@ -1,74 +1,144 @@
-# InteractUp — Website Redesign
+:::writing{variant="document" id="82101"}
+# InteractUp — Website Reimagination
 
-A responsive Next.js website redesign for the InteractUp Nexus National Hackathon.
+A redesigned website experience for InteractUp, a student community focused on communication, professional development, collaboration, entrepreneurship and community engagement.
 
-## Project goals
+## Project Overview
 
-- Present InteractUp's community, programmes and ways to participate.
-- Provide a consistent, accessible and responsive experience across desktop and mobile.
-- Keep shared UI and page sections reusable without introducing unnecessary abstractions.
-- Use verified organisational information only. Do not invent statistics, contact details or official links.
+This project reimagines the official InteractUp website with a modern, responsive and interactive interface. It organizes the organisation's initiatives, practice experiences, community activities, institutional opportunities and application destinations into a clearer website experience.
 
-## Tech stack
+The redesign aims to improve navigation, content discovery, accessibility and user engagement while preserving the identity and available information of the original organisation.
 
-- Next.js 15 (App Router) and React 19
+## Technology Stack
+
+- Next.js 15
+- React
 - TypeScript
-- Tailwind CSS 4
-- Framer Motion for interface animation
-- Lucide React for icons
-- next-themes for light and dark theme support
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+- next-themes
 
-## Project structure
+## Features
 
-```text
-app/
-  layout.tsx       # Root layout, metadata and shared page shell
-  page.tsx         # Homepage composition
-  globals.css      # Global styles, design tokens and responsive rules
+### Homepage
+- Redesigned landing page
+- Main navigation
+- Featured initiatives
+- Audience discovery
+- Calls to action
 
-components/
-  home/            # Homepage sections
-  layout/          # Navbar, footer and theme controls
-  ui/              # Reusable interface primitives
+### Programs
+- Initiative directory
+- Search and category filtering
+- Program detail drawer
+- Organized initiative information
 
-public/            # Static assets
-```
+### Practice
+- Circle Quiz with recommendation results
+- Speak Booth with a timed speaking challenge
+- Streak Ladder with locally stored demonstration progress
 
-Keep components close to the part of the site they serve. Add a new folder or dependency only when a real feature requires it.
+### Community
+- Event gallery with categories
+- Community announcements
+- Historical announcement presentation
 
-## Run locally
+### Partnerships
+- College partnership benefits
+- Corporate collaboration and live-project tracks
 
-**Prerequisites:** Node.js (LTS) and npm.
+### Audience Pages
+- Students
+- Builders
+- Immersion
+
+### Join Portal
+- Centralized application destination directory
+- Verified official application links
+- Pending destinations clearly identified
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Homepage |
+| `/programs` | Initiatives |
+| `/practice` | Interactive practice features |
+| `/community` | Events and announcements |
+| `/colleges` | College partnerships |
+| `/partners` | Corporate partnerships |
+| `/students` | Student audience |
+| `/builders` | Builder audience |
+| `/immersion` | Immersion opportunities |
+| `/join` | Application portal |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
 
 ```bash
 npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-## Quality checks
+### Production Build
 
-Run these before opening or updating a pull request:
+```bash
+npm run build
+```
+
+### Quality Checks
 
 ```bash
 npm run lint
 npm run typecheck
-npm run build
 ```
+
+## Project Structure
+
+```text
+app/             Next.js routes
+components/      Reusable UI and feature components
+data/            Initiative and application data
+lib/             Shared utilities
+public/           Static assets
+```
+
+## Important Implementation Notes
+
+- Application destinations are included only where an official destination could be verified.
+- Other application entries are marked as pending confirmation.
+- Speak Booth is a timer-based practice feature and does not record or evaluate audio.
+- Streak Ladder is a local demonstration and is not an official certificate or achievement verification system.
+- Community announcements retain their historical context.
+- Committee profiles are not fabricated where official information is unavailable.
 
 ## Collaboration
 
-- `main`: integrated project
-- `feature/design`: Person A — visual system, shared UI, navigation, homepage and responsive styling
-- `feature/features`: Person B — feature functionality and data
+The project was developed collaboratively using separate feature branches for design and feature implementation.
 
-Work on your assigned branch and use pull requests to integrate changes. Coordinate shared component or route changes before editing them.
+- `feature/design`: shared design system and homepage
+- `feature/features`: feature pages, data and application portal
+- `main`: final integrated project
 
-## Scope and implementation rules
+## Deployment
 
-- Keep the implementation focused on the agreed InteractUp website.
-- Prefer existing components and dependencies over adding alternatives.
-- Do not add placeholder pages, mock statistics, invented content or unused packages.
-- Keep navigation links pointed at implemented sections or verified destinations.
-- Check mobile layout, keyboard focus and theme behaviour when changing shared UI.
+The final integrated project can be deployed using Vercel after branch integration and final verification.
+
+## Acknowledgement
+
+This project was developed as part of the InteractUp Nexus National Hackathon — Website Reimagination Challenge.
+:::
