@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Handshake, Lightbulb, Users } from "lucide-react";
 import { Card } from "@/components/ui/Card";

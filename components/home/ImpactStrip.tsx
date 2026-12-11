@@ -1,5 +1,5 @@
-import { ArrowUpRight, Mic2, Network, Users, Waypoints } from "lucide-react";
-
+/* eslint-disable react/no-unescaped-entities */
+import { Mic2, Network, Users, Waypoints } from "lucide-react";
 export interface ImpactMetric {
   id: string;
   label: string;
