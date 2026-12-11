@@ -23,7 +23,6 @@ export default function StreakLadder() {
       STORAGE_KEY,
       initialStreakState
     );
-
     setState(saved);
     setLoaded(true);
   }, []);
@@ -34,7 +33,6 @@ export default function StreakLadder() {
 
   function handleWin() {
     if (state.completed) return;
-
     setState((previous) => recordWin(previous));
     setActivity((previous) => [
       "You recorded a win. Your ladder moved forward.",
@@ -58,17 +56,17 @@ export default function StreakLadder() {
   const currentLevel = streakLevels[state.levelIndex];
 
   return (
-    <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
+    <section className="mx-auto max-w-5xl px-5 py-16 text-ink sm:px-8">
       <div>
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700 dark:text-blue-400">
           Streak Ladder
         </p>
 
-        <h1 className="mt-4 text-4xl font-black sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-black text-ink sm:text-5xl">
           Progress is built one step at a time.
         </h1>
 
-        <p className="mt-4 max-w-2xl leading-7 text-black/65">
+        <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">
           Try the progress simulator. Record wins and losses to see
           how your demo ladder changes.
         </p>
@@ -84,20 +82,16 @@ export default function StreakLadder() {
         </h2>
 
         <div className="mt-8 grid grid-cols-3 gap-3">
-          <div className="rounded-2xl bg-white/10 p-4">
-            <p className="text-xs text-white/60">Current streak</p>
-            <p className="mt-2 text-3xl font-black">{state.streak}</p>
-          </div>
-
-          <div className="rounded-2xl bg-white/10 p-4">
-            <p className="text-xs text-white/60">Wins</p>
-            <p className="mt-2 text-3xl font-black">{state.wins}</p>
-          </div>
-
-          <div className="rounded-2xl bg-white/10 p-4">
-            <p className="text-xs text-white/60">Losses</p>
-            <p className="mt-2 text-3xl font-black">{state.losses}</p>
-          </div>
+          {[
+            ["Current streak", state.streak],
+            ["Wins", state.wins],
+            ["Losses", state.losses],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-2xl bg-white/10 p-4">
+              <p className="text-xs text-white/60">{label}</p>
+              <p className="mt-2 text-3xl font-black">{value}</p>
+            </div>
+          ))}
         </div>
 
         <div className="mt-9">
@@ -158,7 +152,7 @@ export default function StreakLadder() {
         <button
           type="button"
           onClick={handleLoss}
-          className="rounded-full border border-black/20 px-7 py-3 font-semibold hover:bg-black hover:text-white"
+          className="rounded-full border border-[var(--border-subtle)] px-7 py-3 font-semibold text-ink hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
         >
           Record a loss
         </button>
@@ -166,23 +160,26 @@ export default function StreakLadder() {
         <button
           type="button"
           onClick={handleReset}
-          className="rounded-full border border-black/20 px-7 py-3 font-semibold hover:bg-black hover:text-white"
+          className="rounded-full border border-[var(--border-subtle)] px-7 py-3 font-semibold text-ink hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
         >
           Reset demo
         </button>
       </div>
 
-      <div className="mt-8 rounded-2xl border border-black/10 p-6">
-        <h3 className="font-bold">Recent activity</h3>
+      <div className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-surface p-6">
+        <h3 className="font-bold text-ink">Recent activity</h3>
 
         {activity.length === 0 ? (
-          <p className="mt-3 text-sm text-black/55">
+          <p className="mt-3 text-sm text-[var(--muted)]">
             Your demo activity will appear here.
           </p>
         ) : (
           <ul className="mt-4 space-y-3">
             {activity.slice(0, 5).map((item, index) => (
-              <li key={`${item}-${index}`} className="text-sm text-black/65">
+              <li
+                key={`${item}-${index}`}
+                className="text-sm text-[var(--muted)]"
+              >
                 {item}
               </li>
             ))}
@@ -190,7 +187,7 @@ export default function StreakLadder() {
         )}
       </div>
 
-      <p className="mt-5 text-xs leading-6 text-black/50">
+      <p className="mt-5 text-xs leading-6 text-[var(--muted)]">
         Demonstration only. Progress is stored locally in this browser
         and is not connected to an official InteractUp account or
         certification system.
