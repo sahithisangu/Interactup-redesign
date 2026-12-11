@@ -2,6 +2,9 @@
 import Link from "next/link";
 import { programs } from "@/data/programs";
 import type { AudiencePageData } from "@/data/audiences";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 
 type AudiencePageProps = {
   data: AudiencePageData;
@@ -14,94 +17,80 @@ export default function AudiencePage({ data }: AudiencePageProps) {
 
   return (
     <main>
-      <section className="bg-[#f5f1e7] px-5 py-16 sm:py-24">
+      <section className="section-wrap">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-            {data.eyebrow}
-          </p>
+          <p className="eyebrow">{data.eyebrow}</p>
 
-          <h1 className="mt-5 max-w-5xl text-5xl font-black leading-tight sm:text-7xl">
+          <h1 className="display-heading max-w-5xl">
             {data.title}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-black/65">
+          <p className="section-copy max-w-2xl">
             {data.description}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/programs"
-              className="rounded-full bg-black px-7 py-3 font-semibold text-white transition hover:bg-blue-700"
-            >
-              Explore programs
-            </Link>
-
-            <Link
-              href="/practice"
-              className="rounded-full border border-black/20 px-7 py-3 font-semibold transition hover:bg-white"
-            >
+            <Button href="/programs">Explore programs</Button>
+            <Button href="/practice" variant="outline">
               Find your circle
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-          Explore your opportunities
-        </p>
+      <section className="section-wrap pt-0">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-heading">
+            <p className="eyebrow">Explore your opportunities</p>
+            <h2 className="display-heading">
+              Find what <span className="text-blue">moves you.</span>
+            </h2>
+          </div>
 
-        <h2 className="mt-4 text-3xl font-black sm:text-5xl">
-          Find what moves you.
-        </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredPrograms.map((program) => (
+              <Card key={program.id} hoverable className="flex flex-col">
+                <Badge tone="blue">{program.category}</Badge>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredPrograms.map((program) => (
-            <article
-              key={program.id}
-              className="flex flex-col rounded-3xl border border-black/10 bg-white p-6"
-            >
-              <span className="text-xs font-bold uppercase text-blue-700">
-                {program.category}
-              </span>
+                <h3 className="mt-6 font-display text-2xl font-extrabold">
+                  {program.name}
+                </h3>
 
-              <h3 className="mt-5 text-2xl font-black">
-                {program.name}
-              </h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-ink/65">
+                  {program.description}
+                </p>
 
-              <p className="mt-3 flex-1 text-sm leading-7 text-black/65">
-                {program.description}
-              </p>
-
-              <Link
-                href="/programs"
-                className="mt-6 font-semibold underline underline-offset-4"
-              >
-                Explore initiative →
-              </Link>
-            </article>
-          ))}
+                <Link
+                  href="/programs"
+                  className="mt-6 inline-flex font-bold text-blue hover:underline"
+                >
+                  Explore initiative →
+                </Link>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-black px-5 py-16 text-white sm:px-8">
+      <section className="section-wrap bg-blue text-white">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="text-3xl font-black sm:text-5xl">
+          <h2 className="font-display text-3xl font-extrabold sm:text-5xl">
             {data.closingTitle}
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/65">
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-white/75">
             {data.closingDescription}
           </p>
 
-          <a
+          <Button
             href="https://interactup.in/"
+            variant="secondary"
+            className="mt-8"
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex rounded-full bg-white px-7 py-3 font-semibold text-black hover:bg-blue-100"
           >
-            Visit official InteractUp website ↗
-          </a>
+            Visit official InteractUp website
+          </Button>
         </div>
       </section>
     </main>

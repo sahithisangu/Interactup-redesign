@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { ProgramCategory } from "@/data/programs";
+import { programCategories } from "@/data/programs";
 
 type FilterBarProps = {
   search: string;
@@ -16,23 +16,17 @@ export default function FilterBar({
   onSearchChange,
   onCategoryChange,
 }: FilterBarProps) {
-  const categories = [
-    "All",
-    "Soft Skills & Stage",
-    "Hard Skills & Careers",
-    "Execution & Startups",
-    "Wellness & Global",
-  ];
+  const categories = ["All", ...programCategories];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="space-y-5">
       <input
         type="search"
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
         placeholder="Search initiatives..."
         aria-label="Search programmes"
-        className="w-full rounded-2xl border border-black/15 bg-white px-5 py-4 text-base outline-none transition focus:border-blue-600"
+        className="w-full rounded-2xl border border-ink/15 bg-surface px-5 py-4 text-ink outline-none transition placeholder:text-ink/40 focus:border-blue"
       />
 
       <div className="flex flex-wrap gap-2">
@@ -41,10 +35,11 @@ export default function FilterBar({
             key={item}
             type="button"
             onClick={() => onCategoryChange(item)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+            aria-pressed={category === item}
+            className={`rounded-full border px-4 py-2.5 text-sm font-bold transition ${
               category === item
-                ? "border-black bg-black text-white"
-                : "border-black/15 bg-white text-black hover:border-black"
+                ? "border-blue bg-blue text-white"
+                : "border-ink/15 bg-surface text-ink hover:border-blue hover:text-blue"
             }`}
           >
             {item}

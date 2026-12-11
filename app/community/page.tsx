@@ -11,23 +11,20 @@ export const metadata = {
 export default function CommunityPage() {
   return (
     <main>
-      <section className="bg-[#f5f1e7] px-5 py-16 text-center sm:py-24">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-          The people make the movement
-        </p>
-
-        <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-7xl">
-          One community.
-          <br />
-          A thousand possibilities.
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-black/65">
-          From speaking battles to professional meetups, discover
-          experiences that bring the InteractUp community together.
-        </p>
+      <section className="section-wrap">
+        <div className="mx-auto max-w-7xl">
+          <p className="eyebrow">The people make the movement</p>
+          <h1 className="display-heading max-w-5xl">
+            One community.
+            <br />
+            <span className="text-purple">A thousand possibilities.</span>
+          </h1>
+          <p className="section-copy">
+            From speaking battles to professional meetups, discover
+            experiences that bring the InteractUp community together.
+          </p>
+        </div>
       </section>
-
       <EventGallery />
       <Announcements />
     </main>

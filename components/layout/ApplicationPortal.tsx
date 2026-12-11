@@ -1,59 +1,97 @@
-import { ArrowUpRight, Sparkles } from "lucide-react";
+
+import { ArrowUpRight, LockKeyhole, Sparkles } from "lucide-react";
+import { applications } from "@/data/applications";
 import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 
-export interface ApplicationEntry {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  type?: "Free" | "Paid";
-  status?: string;
-}
-
-export interface ApplicationPortalProps {
-  entries: ApplicationEntry[];
-  title?: string;
-  description?: string;
-}
-
-export function ApplicationPortal({
-  entries,
-  title = "Find your next opportunity",
-  description = "Explore application destinations shared by InteractUp."
-}: ApplicationPortalProps) {
+export function ApplicationPortal() {
   return (
-    <section className="rounded-[2rem] bg-purple p-6 text-white md:p-9">
-      <div className="mb-7 flex items-start gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-yellow text-ink"><Sparkles size={21} /></span>
-        <div>
-          <h2 className="font-display text-2xl font-bold">{title}</h2>
-          <p className="mt-1 max-w-xl text-sm text-white/75">{description}</p>
+    <section className="section-wrap">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-9 max-w-3xl">
+          <p className="eyebrow">Centralized application portal</p>
+          <h1 className="display-heading">
+            Find your next <span className="text-blue">opportunity.</span>
+          </h1>
+          <p className="section-copy">
+            Explore the available InteractUp community destinations.
+            Links are provided only where an official destination could be verified.
+          </p>
         </div>
-      </div>
-      {entries.length ? (
-        <div className="grid gap-3 md:grid-cols-2">
-          {entries.map((entry) => (
-            <article key={entry.id} className="rounded-2xl bg-white p-5 text-ink">
-              <div className="mb-3 flex flex-wrap gap-2">
-                {entry.type && <Badge tone={entry.type === "Paid" ? "pink" : "teal"}>{entry.type}</Badge>}
-                {entry.status && <Badge>{entry.status}</Badge>}
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {applications.map((application, index) => (
+            <Card
+              key={application.id}
+              hoverable
+              className="flex min-h-[250px] flex-col"
+              tone={
+                index % 4 === 0
+                  ? "blue"
+                  : index % 4 === 1
+                    ? "yellow"
+                    : index % 4 === 2
+                      ? "teal"
+                      : "white"
+              }
+            >
+              <div className="flex items-center justify-between gap-3">
+                <Badge tone={application.destination ? "teal" : "neutral"}>
+                  {application.status}
+                </Badge>
+                <span className="font-display text-sm font-bold opacity-45">
+                  {String(application.id).padStart(2, "0")}
+                </span>
               </div>
-              <h3 className="text-lg font-extrabold">{entry.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-ink/65">{entry.description}</p>
-              <a href={entry.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-blue hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue">
-                View application <ArrowUpRight size={16} />
-              </a>
-            </article>
+
+              <h2 className="mt-6 font-display text-xl font-extrabold">
+                {application.title}
+              </h2>
+
+              <p className="mt-3 flex-1 text-sm leading-7 opacity-75">
+                {application.description}
+              </p>
+
+              {application.destination ? (
+                <a
+                  href={application.destination}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-blue hover:underline"
+                >
+                  Open destination <ArrowUpRight size={16} />
+                </a>
+              ) : (
+                <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold opacity-55">
+                  <LockKeyhole size={15} />
+                  Official link to be confirmed
+                </p>
+              )}
+            </Card>
           ))}
         </div>
-      ) : (
-        <div className="rounded-2xl border border-dashed border-white/40 p-6 text-sm text-white/80">
-          Application listings will appear here when verified entries are supplied.
-        </div>
-      )}
-      <div className="mt-6">
-        <Button href="/programs" variant="secondary">Explore programs</Button>
+
+        <Card tone="purple" className="mt-10 text-white">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <Badge tone="yellow">
+                <Sparkles size={12} className="mr-1 inline" />
+                Start exploring
+              </Badge>
+              <h2 className="mt-4 font-display text-2xl font-extrabold sm:text-3xl">
+                Not sure where to begin?
+              </h2>
+              <p className="mt-2 max-w-xl text-sm leading-7 text-white/75">
+                Explore the initiatives and discover which community
+                aligns with your interests.
+              </p>
+            </div>
+            <Button href="/programs" variant="secondary">
+              Explore initiatives
+            </Button>
+          </div>
+        </Card>
       </div>
     </section>
   );

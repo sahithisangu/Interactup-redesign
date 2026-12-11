@@ -1,5 +1,6 @@
 
 import LiveProjects from "@/components/partnerships/LiveProjects";
+import { Button } from "@/components/ui/Button";
 
 export const metadata = {
   title: "Corporate Partnerships | InteractUp",
@@ -10,39 +11,39 @@ export const metadata = {
 export default function PartnersPage() {
   return (
     <main>
-      <section className="bg-[#f5f1e7] px-5 py-16 text-center sm:py-24">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-          For organisations
-        </p>
-
-        <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-7xl">
-          Connect industry with young talent.
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-black/65">
-          Explore collaboration areas across audits, research,
-          campus activation and competitions.
-        </p>
+      <section className="section-wrap">
+        <div className="mx-auto max-w-7xl">
+          <p className="eyebrow">For organisations</p>
+          <h1 className="display-heading max-w-5xl">
+            Connect industry <span className="text-purple">with young talent.</span>
+          </h1>
+          <p className="section-copy">
+            Explore collaboration areas across audits, research,
+            campus activation and competitions.
+          </p>
+        </div>
       </section>
 
       <LiveProjects />
 
-      <section className="bg-black px-5 py-14 text-center text-white">
-        <h2 className="text-3xl font-black sm:text-4xl">
-          Interested in collaborating?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl leading-7 text-white/65">
-          Explore official InteractUp channels for current
-          corporate partnership enquiries.
-        </p>
-        <a
-          href="https://interactup.in/"
-          target="_blank"
-          rel="noreferrer"
-          className="mt-7 inline-flex rounded-full bg-white px-7 py-3 font-semibold text-black transition hover:bg-blue-100"
-        >
-          Visit official website ↗
-        </a>
+      <section className="section-wrap bg-teal">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+            Interested in collaborating?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-ink/75">
+            Explore official InteractUp channels for current
+            corporate partnership enquiries.
+          </p>
+          <Button
+            href="https://interactup.in/"
+            className="mt-7"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit official website
+          </Button>
+        </div>
       </section>
     </main>
   );

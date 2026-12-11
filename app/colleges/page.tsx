@@ -1,5 +1,6 @@
-/* eslint-disable react/no-unescaped-entities */
+
 import CollegeBenefits from "@/components/partnerships/CollegeBenefits";
+import { Button } from "@/components/ui/Button";
 
 export const metadata = {
   title: "College Partnerships | InteractUp",
@@ -10,39 +11,41 @@ export const metadata = {
 export default function CollegesPage() {
   return (
     <main>
-      <section className="bg-[#f5f1e7] px-5 py-16 text-center sm:py-24">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
-          For institutions
-        </p>
-
-        <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black leading-tight sm:text-7xl">
-          Make your campus a place of possibilities.
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-black/65">
-          Explore opportunities for campus competitions, research
-          integration, internships and collaborative experiences.
-        </p>
+      <section className="section-wrap">
+        <div className="mx-auto max-w-7xl">
+          <p className="eyebrow">For institutions</p>
+          <h1 className="display-heading max-w-5xl">
+            Make your campus{" "}
+            <span className="text-blue">a place of possibilities.</span>
+          </h1>
+          <p className="section-copy">
+            Explore opportunities for campus competitions, research
+            integration, internships and collaborative experiences.
+          </p>
+        </div>
       </section>
 
       <CollegeBenefits />
 
-      <section className="bg-black px-5 py-14 text-center text-white">
-        <h2 className="text-3xl font-black sm:text-4xl">
-          Let's build campus opportunities together.
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl leading-7 text-white/65">
-          Visit the official InteractUp website to find its current
-          partnership and contact information.
-        </p>
-        <a
-          href="https://interactup.in/"
-          target="_blank"
-          rel="noreferrer"
-          className="mt-7 inline-flex rounded-full bg-white px-7 py-3 font-semibold text-black transition hover:bg-blue-100"
-        >
-          Visit official website ↗
-        </a>
+      <section className="section-wrap bg-yellow">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+            Let&apos;s build campus opportunities together.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-ink/75">
+            Visit the official InteractUp website to find its current
+            partnership and contact information.
+          </p>
+          <Button
+            href="https://interactup.in/"
+            variant="primary"
+            className="mt-7"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit official website
+          </Button>
+        </div>
       </section>
     </main>
   );

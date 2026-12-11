@@ -2,6 +2,9 @@
 "use client";
 
 import type { Program } from "@/data/programs";
+import { Drawer } from "@/components/ui/Drawer";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
 
 type ProgramDrawerProps = {
   program: Program | null;
@@ -12,85 +15,62 @@ export default function ProgramDrawer({
   program,
   onClose,
 }: ProgramDrawerProps) {
-  if (!program) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/50"
-      onMouseDown={onClose}
+    <Drawer
+      open={!!program}
+      onClose={onClose}
+      title={program?.name ?? "Programme details"}
     >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="program-drawer-title"
-        onMouseDown={(event) => event.stopPropagation()}
-        className="h-full w-full max-w-xl overflow-y-auto bg-[#fffdf7] p-6 shadow-2xl sm:p-10"
-      >
-        <div className="flex items-center justify-between gap-4">
-          <span className="rounded-full bg-blue-100 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-blue-800">
-            {program.category}
-          </span>
+      {program && (
+        <div className="overflow-y-auto pb-6">
+          <Badge tone="blue">{program.category}</Badge>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close programme details"
-            className="rounded-full border border-black/20 px-4 py-2 text-sm hover:bg-black hover:text-white"
-          >
-            Close
-          </button>
-        </div>
-
-        <div className="mt-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-black/50">
-            Explore the ecosystem
-          </p>
-
-          <h2
-            id="program-drawer-title"
-            className="mt-4 text-4xl font-black leading-tight sm:text-5xl"
-          >
+          <h3 className="mt-6 font-display text-3xl font-extrabold leading-tight">
             {program.name}
-          </h2>
+          </h3>
 
-          <p className="mt-6 text-lg leading-8 text-black/70">
+          <p className="mt-5 text-sm leading-7 text-ink/70">
             {program.description}
           </p>
-        </div>
 
-        <div className="mt-10">
-          <h3 className="text-xl font-bold">What you can explore</h3>
+          <div className="mt-9">
+            <h4 className="font-display text-lg font-extrabold">
+              What you can explore
+            </h4>
 
-          <ul className="mt-4 space-y-3">
-            {program.highlights.map((highlight) => (
-              <li key={highlight} className="flex gap-3 text-black/75">
-                <span className="font-bold text-blue-700">→</span>
-                {highlight}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-10">
-          <h3 className="text-xl font-bold">Who is it for?</h3>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {program.audience.map((audience) => (
-              <span
-                key={audience}
-                className="rounded-full border border-black/15 px-4 py-2 text-sm"
-              >
-                {audience}
-              </span>
-            ))}
+            <ul className="mt-4 space-y-3">
+              {program.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 text-sm leading-6">
+                  <span className="font-bold text-blue">→</span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        <div className="mt-10 rounded-2xl bg-black p-6 text-white">
-          <p className="text-sm text-white/60">Programme format</p>
-          <p className="mt-2 text-xl font-bold">{program.format}</p>
+          <div className="mt-8">
+            <h4 className="font-display text-lg font-extrabold">
+              Who is it for?
+            </h4>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {program.audience.map((audience) => (
+                <Badge key={audience} tone="neutral">
+                  {audience}
+                </Badge>
+              ))}
+            </div>
+          </div>
+
+          <Card tone="yellow" className="mt-8">
+            <p className="text-xs font-bold uppercase tracking-wider">
+              Programme format
+            </p>
+            <p className="mt-2 font-display text-xl font-extrabold">
+              {program.format}
+            </p>
+          </Card>
         </div>
-      </section>
-    </div>
+      )}
+    </Drawer>
   );
 }
