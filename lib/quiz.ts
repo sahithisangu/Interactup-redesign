@@ -2,8 +2,15 @@
 import { programs } from "@/data/programs";
 import type { Program, ProgramAudience, ProgramCategory } from "@/data/programs";
 
+type QuizAudience =
+  | "undergraduate"
+  | "postgraduate"
+  | "founder"
+  | "professional"
+  | "creative";
+
 export type QuizAnswers = {
-  audience: ProgramAudience | "";
+  audience: QuizAudience | "";
   goal: ProgramCategory | "";
   preference: string;
 };
@@ -14,11 +21,11 @@ export const quizQuestions = [
     title: "Which best describes you?",
     subtitle: "Let's understand where you are right now.",
     options: [
-      { label: "Undergraduate student", value: "Students" },
-      { label: "Postgraduate / specialised learner", value: "Students" },
-      { label: "Early-stage founder", value: "Builders" },
-      { label: "Corporate professional", value: "Professionals" },
-      { label: "Creative artist", value: "Global Community" },
+      { label: "Undergraduate student", value: "undergraduate" },
+      { label: "Postgraduate / specialised learner", value: "postgraduate" },
+      { label: "Early-stage founder", value: "founder" },
+      { label: "Corporate professional", value: "professional" },
+      { label: "Creative artist", value: "creative" },
     ],
   },
   {
@@ -45,6 +52,14 @@ export const quizQuestions = [
   },
 ];
 
+const audienceMapping: Record<QuizAudience, ProgramAudience> = {
+  undergraduate: "Students",
+  postgraduate: "Students",
+  founder: "Builders",
+  professional: "Professionals",
+  creative: "Global Community",
+};
+
 export function getQuizRecommendations(answers: QuizAnswers): Program[] {
   const preferenceCategories: Record<string, ProgramCategory> = {
     speaking: "Soft Skills & Stage",
@@ -61,7 +76,11 @@ export function getQuizRecommendations(answers: QuizAnswers): Program[] {
 
       if (program.category === answers.goal) score += 4;
       if (program.category === preferenceCategory) score += 3;
-      if (program.audience.includes(answers.audience as ProgramAudience)) {
+
+      if (
+        answers.audience &&
+        program.audience.includes(audienceMapping[answers.audience])
+      ) {
         score += 2;
       }
 
